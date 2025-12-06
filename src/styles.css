@@ -1,0 +1,72 @@
+:root {
+  --bg: #0b0e12;
+  --panel: #12171f;
+  --text: #e6e9ef;
+  --muted: #9aa3af;
+  --accent: #2dd4bf;
+  --accent-2: #60a5fa;
+  --border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+
+.app-shell { height: 100%; position: relative; }
+.content { display: flex; height: 100%; }
+.left-map { flex: 3; min-width: 0; }
+.right-panel { flex: 2; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; overflow: auto; }
+
+.map-wrapper { position: relative; height: 100%; }
+.map-canvas { position: absolute; inset: 0; }
+.map-search { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; background: rgba(18, 23, 31, 0.9); padding: 8px; border: 1px solid var(--border); border-radius: 8px; backdrop-filter: blur(6px); }
+.map-search input { width: 240px; background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.map-search button { background: var(--accent); color: #0b0e12; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.map-search button[disabled] { opacity: .6; cursor: default; }
+
+.bottom-bar { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; background: rgba(18, 23, 31, 0.95); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+.tab-btn { background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.tab-btn.active { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0b0e12; border-color: transparent; }
+
+.panel h2 { margin-top: 0; }
+.tab { display: grid; gap: 16px; }
+.place-card { background: #0f141b; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.links { display: flex; gap: 12px; }
+.links a { color: var(--accent-2); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.rating-box { background: #0f141b; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.rating-row { display: flex; gap: 12px; align-items: center; }
+.rating-row input, .rating-row select { background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+
+.match-form { background: #0f141b; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.form-row { margin-bottom: 8px; }
+.match-form input { background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.match-form button { background: var(--accent); color: #0b0e12; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+
+.chat-box { background: #0f141b; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.chat-messages { display: grid; gap: 6px; max-height: 180px; overflow: auto; padding: 8px; background: #0b0e12; border-radius: 8px; }
+.msg { padding: 6px 8px; border-radius: 8px; }
+
+/* 地图标注样式（DivIcon 圆点） */
+.marker-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0b0e12; box-shadow: 0 0 0 2px rgba(0,0,0,0.3); }
+.marker-dot.traveler { background: #60a5fa; }
+.marker-dot.local { background: #34d399; }
+
+/* 搜索区域按钮高亮 */
+.map-search button.active { background: var(--accent-2); color: #0b0e12; }
+
+/* 右下漂浮功能按钮 */
+.floating-actions { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 8px; }
+.floating-actions button { background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+.floating-actions button:hover { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0b0e12; border-color: transparent; }
+.msg.peer { background: #16202b; }
+.msg.me { background: #1b2633; text-align: right; }
+.chat-input { display: flex; gap: 8px; }
+.chat-input input { flex: 1; background: #0f141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.chat-input button { background: var(--accent); color: #0b0e12; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+
+.list { margin: 0; padding-left: 18px; color: var(--muted); }
+
+.safety-notice { position: absolute; left: 16px; bottom: 16px; background: rgba(18, 23, 31, 0.95); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; max-width: 420px; font-size: 13px; }
+.safety-notice ul { margin: 6px 0 0 18px; padding: 0; }
